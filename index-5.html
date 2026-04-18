@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Check Your CT Personality</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #c8b89a;
+      background-image: 
+        radial-gradient(ellipse at 20% 50%, rgba(180, 155, 120, 0.3) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(160, 140, 110, 0.2) 0%, transparent 50%),
+        radial-gradient(ellipse at 60% 80%, rgba(170, 148, 115, 0.3) 0%, transparent 50%);
+      color: #111;
+      font-family: 'Space Grotesk', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: 
+        radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.15) 0%, transparent 100%),
+        radial-gradient(1px 1px at 80% 10%, rgba(255,255,255,0.1) 0%, transparent 100%),
+        radial-gradient(1px 1px at 50% 60%, rgba(255,255,255,0.12) 0%, transparent 100%),
+        radial-gradient(1px 1px at 10% 80%, rgba(255,255,255,0.08) 0%, transparent 100%),
+        radial-gradient(1px 1px at 90% 70%, rgba(255,255,255,0.1) 0%, transparent 100%),
+        radial-gradient(1px 1px at 35% 90%, rgba(255,255,255,0.06) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 65% 40%, rgba(100,150,255,0.2) 0%, transparent 100%),
+        radial-gradient(1px 1px at 75% 85%, rgba(255,255,255,0.08) 0%, transparent 100%);
+      background-size: 400px 400px, 300px 300px, 500px 500px, 350px 350px, 450px 450px, 380px 380px, 420px 420px, 320px 320px;
+      animation: twinkle 8s ease-in-out infinite alternate;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.6; }
+      100% { opacity: 1; }
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: 
+        linear-gradient(180deg, transparent 0%, rgba(26, 58, 110, 0.05) 50%, transparent 100%);
+      animation: pulse 6s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .header {
+      text-align: center;
+    }
+
+    .header h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.15;
+      color: #111;
+    }
+
+    .header p {
+      margin-top: 10px;
+      font-size: 0.95rem;
+      color: #666;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    .input-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    input {
+      width: 100%;
+      background: #111;
+      border: 1px solid #222;
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 14px 16px;
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input::placeholder { color: #2a52a0; }
+    input:focus { border-color: #2a52a0; }
+
+    button {
+      width: 100%;
+      background: #1a3a6e;
+      color: #fff;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 15px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    button:hover { background: #1e4a8a; }
+    button:active { transform: scale(0.98); }
+
+    .result-box {
+      width: 100%;
+      background: #243060;
+      border: 2px solid #60a5fa;
+      border-radius: 14px;
+      padding: 32px 24px;
+      text-align: center;
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .result-box.show { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-emoji {
+      font-size: 3.5rem;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .result-username {
+      font-size: 0.85rem;
+      color: #60a5fa;
+      margin-bottom: 8px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .result-niche {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+      text-shadow: 0 0 20px rgba(255,255,255,0.3);
+    }
+
+ 
+
+    .analyzing-box {
+      width: 100%;
+      background: #0a0a0a;
+      border: 1px solid #1a3a6e;
+      border-radius: 14px;
+      padding: 32px 24px;
+      text-align: center;
+      display: none;
+    }
+
+    .analyzing-box.show { display: block; }
+
+    .analyzing-text {
+      font-size: 1rem;
+      color: #888;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      min-height: 24px;
+    }
+
+    .dots::after {
+      content: '';
+      animation: dots 1.2s steps(3, end) infinite;
+    }
+
+    @keyframes dots {
+      0%   { content: ''; }
+      33%  { content: '.'; }
+      66%  { content: '..'; }
+      100% { content: '...'; }
+    }
+
+    .download-btn {
+      margin-top: 16px;
+      width: 100%;
+      background: transparent;
+      color: #2a52a0;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 12px;
+      border: 1px solid #2a52a0;
+      border-radius: 10px;
+      cursor: pointer;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: background 0.2s, color 0.2s;
+      display: none;
+    }
+
+    .download-btn.show { display: block; }
+    .download-btn:hover { background: #2a52a0; color: #fff; }
+
+    .footer {
+      font-size: 0.78rem;
+      color: #888;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      text-align: center;
+    }
+
+    .footer span { color: #2a52a0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="header">
+      <h1>Check Your CT Personality</h1>
+      <p>JUST FOR FUN 😂</p>
+    </div>
+
+    <div class="input-wrap">
+      <input type="text" id="usernameInput" placeholder="Enter your username..." />
+      <button onclick="checkNiche()">CHECK ME 🔍</button>
+    </div>
+
+    <div class="analyzing-box" id="analyzingBox">
+      <div class="analyzing-text dots" id="analyzingText"></div>
+    </div>
+
+    <div class="result-box" id="resultBox">
+      <span class="result-emoji" id="resultEmoji"></span>
+      <div class="result-username" id="resultUsername"></div>
+      <div class="result-niche" id="resultNiche"></div>
+    </div>
+
+    <button class="download-btn" id="downloadBtn" onclick="downloadResult()">⬇️ Download Result</button>
+
+    <div class="footer">Created by <span>Rider 💙</span></div>
+
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <script>
+    const niches = [
+      { name: "The Shitposter",  emoji: "💩" },
+      { name: "The Scamer",      emoji: "⚠️" },
+      { name: "The MFER",        emoji: "🤡" },
+      { name: "The Gay",         emoji: "🤡" },
+      { name: "The Bot",         emoji: "🤖" },
+      { name: "The Spamer",      emoji: "⚠️" },
+      { name: "The Gooner",      emoji: "🫦" },
+    ];
+
+    function checkNiche() {
+      const input = document.getElementById('usernameInput').value.trim();
+      if (!input) return;
+
+      const username = '@' + input.replace('@', '');
+      const random = niches[Math.floor(Math.random() * niches.length)];
+
+      const steps = [
+        `Analyzing ${username}`,
+        `Scanning CT vibes`,
+        `Reading the timeline`,
+        `Almost there`,
+      ];
+
+      const analyzingBox = document.getElementById('analyzingBox');
+      const analyzingText = document.getElementById('analyzingText');
+      const resultBox = document.getElementById('resultBox');
+
+      resultBox.classList.remove('show');
+      analyzingBox.classList.add('show');
+
+      let i = 0;
+      analyzingText.textContent = steps[i];
+
+      const interval = setInterval(() => {
+        i++;
+        if (i < steps.length) {
+          analyzingText.textContent = steps[i];
+        } else {
+          clearInterval(interval);
+          analyzingBox.classList.remove('show');
+
+          document.getElementById('resultEmoji').textContent = random.emoji;
+          document.getElementById('resultUsername').textContent = username;
+          document.getElementById('resultNiche').textContent = random.name;
+
+          resultBox.classList.remove('show');
+          void resultBox.offsetWidth;
+          resultBox.classList.add('show');
+          document.getElementById('downloadBtn').classList.add('show');
+        }
+      }, 1200);
+    }
+
+    function downloadResult() {
+      const resultBox = document.getElementById('resultBox');
+      html2canvas(resultBox, {
+        backgroundColor: '#243060',
+        scale: 3,
+        useCORS: true,
+        logging: false,
+        allowTaint: true,
+      }).then(canvas => {
+        const link = document.createElement('a');
+        link.download = 'my-ct-personality.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      });
+    }
+
+    document.getElementById('usernameInput').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') checkNiche();
+    });
+  </script>
+</body>
+</html>
